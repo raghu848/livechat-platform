@@ -1,0 +1,80 @@
+ Container chatbot-redis-1  Running
+ Container chatbot-postgres-1  Running
+ Container chatbot-api-2-1  Running
+ Container chatbot-api-1-1  Running
+ Container chatbot-lb-1  Running
+ Container chatbot-postgres-1  Waiting
+ Container chatbot-postgres-1  Healthy
+ Container chatbot-migrate-1  Starting
+ Container chatbot-migrate-1  Started
+ Container chatbot-migrate-1  Waiting
+ Container chatbot-redis-1  Waiting
+ Container chatbot-migrate-1  Waiting
+ Container chatbot-redis-1  Waiting
+ Container chatbot-redis-1  Healthy
+ Container chatbot-redis-1  Healthy
+ Container chatbot-migrate-1  Exited
+ Container chatbot-migrate-1  Exited
+
+
+  █ THRESHOLDS 
+
+    delivery_visitor_to_agent_ms
+    ✓ 'p(95)<500' p(95)=30ms
+
+    http_req_duration{kind:api}
+    ✓ 'p(95)<300' p(95)=27.84ms
+
+    http_req_failed
+    ✓ 'rate<0.005' rate=0.00%
+
+    messages_duplicated
+    ✓ 'count==0' count=0
+
+    messages_lost
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 126637  161.539496/s
+    checks_succeeded...: 100.00% 126637 out of 126637
+    checks_failed......: 0.00%   0 out of 126637
+
+    ✓ chat started
+    ✓ message saved
+    ✓ history in order with no gaps
+
+    CUSTOM
+    chats_started..................: 1000   1.275611/s
+    delivery_visitor_to_agent_ms...: avg=14.92ms min=5ms      med=12ms    max=376ms   p(90)=23ms   p(95)=30ms   
+    messages_duplicated............: 0      0/s
+    messages_lost..................: 0      0/s
+    messages_sent..................: 124637 158.988275/s
+
+    HTTP
+    http_req_duration..............: avg=15.99ms min=4.13ms   med=11.56ms max=1.28s   p(90)=21.6ms p(95)=27.84ms
+      { expected_response:true }...: avg=15.99ms min=4.13ms   med=11.56ms max=1.28s   p(90)=21.6ms p(95)=27.84ms
+      { kind:api }.................: avg=15.99ms min=4.13ms   med=11.56ms max=1.28s   p(90)=21.6ms p(95)=27.84ms
+    http_req_failed................: 0.00%  0 out of 126798
+    http_reqs......................: 126798 161.74487/s
+
+    EXECUTION
+    iteration_duration.............: avg=11m4s   min=11m4s    med=11m4s   max=11m5s   p(90)=11m5s  p(95)=11m5s  
+    iterations.....................: 50     0.063781/s
+    vus............................: 1000   min=0           max=1050
+    vus_max........................: 1050   min=1050        max=1050
+
+    NETWORK
+    data_received..................: 474 MB 605 kB/s
+    data_sent......................: 60 MB  77 kB/s
+
+    WEBSOCKET
+    ws_connecting..................: avg=3.23ms  min=883.91µs med=1.47ms  max=96.33ms p(90)=2.31ms p(95)=4.23ms 
+    ws_msgs_received...............: 758762 967.884831/s
+    ws_msgs_sent...................: 1050   1.339391/s
+    ws_session_duration............: avg=10m28s  min=10m0s    med=10m28s  max=11m5s   p(90)=10m49s p(95)=10m52s 
+    ws_sessions....................: 1050   1.339391/s
+
+
+

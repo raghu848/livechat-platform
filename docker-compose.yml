@@ -1,0 +1,187 @@
+# docker compose up            -> everything (open http://localhost:8000)
+# docker compose run --rm tests                 -> pytest against the real Postgres and Redis
+# docker compose --profile load run --rm k6     -> load test (see loadtest/README.md)
+#
+# Host ports can be changed with APP_PORT, DEMO_PORT and MAILPIT_PORT if they are taken.
+
+x-app: &app
+  build: .
+  image: livechat-app:local
+  environment: &app-env
+    DATABASE_URL: postgresql+asyncpg://chat:${POSTGRES_PASSWORD:-chat}@postgres:5432/chat
+    REDIS_URL: redis://redis:6379/0
+    JWT_SECRET: ${JWT_SECRET:-}          # empty: a random one is generated on first run (secrets volume)
+    JWT_SECRET_FILE: /run/secrets-data/jwt_secret
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+    AGENT_PASSWORD: ${AGENT_PASSWORD:-agent12345}
+    PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:${APP_PORT:-8000}}
+    DEMO_ORIGIN: ${DEMO_ORIGIN:-http://localhost:${DEMO_PORT:-8001}}
+    DEMO_WIDGET_KEY: ${DEMO_WIDGET_KEY:-demo-site-widget-key}
+    RATE_LOGIN_PER_MIN: ${RATE_LOGIN_PER_MIN:-20}
+    RATE_SESSIONS_PER_MIN: ${RATE_SESSIONS_PER_MIN:-10}
+    RATE_MESSAGES_PER_10S: ${RATE_MESSAGES_PER_10S:-20}
+    DB_POOL_SIZE: ${DB_POOL_SIZE:-15}
+    SMTP_HOST: mailpit
+    SMTP_PORT: "1025"
+    MAIL_FROM: ${MAIL_FROM:-support@livechat.local}
+  volumes:
+    - secrets:/run/secrets-data
+  restart: unless-stopped
+
+x-api: &api
+  <<: *app
+  # API_WORKERS processes per instance; each one subscribes to Redis, so they behave like more instances.
+  command: ["sh", "-c", "exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --workers ${API_WORKERS:-2} --timeout-keep-alive 75 --proxy-headers --forwarded-allow-ips '*' --no-server-header --ws-max-size 65536"]
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+    interval: 5s
+    timeout: 4s
+    retries: 10
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: chat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chat}
+      POSTGRES_DB: chat
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chat -d chat"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # queued jobs survive a Redis restart
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot: secret, migrations, first-run data. Every other app container waits for it.
+  migrate:
+    <<: *app
+    command: ["sh", "-c", "python -c 'from app.seed import ensure_secret_file; ensure_secret_file()' && chown -R 10001 /run/secrets-data && alembic upgrade head && python -m app.seed"]
+    user: "0"   # only to create the secret file in the fresh volume; it is then readable by the app user
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
+  api-1:
+    <<: *api
+    environment:
+      <<: *app-env
+      INSTANCE_NAME: api-1
+
+  api-2:
+    <<: *api
+    environment:
+      <<: *app-env
+      INSTANCE_NAME: api-2
+
+  worker:
+    <<: *app
+    command: ["arq", "app.worker.WorkerSettings"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+
+  # Load balancer + dashboard + widget host.
+  lb:
+    image: nginx:1.30.9-alpine
+    ports:
+      - "${APP_PORT:-8000}:80"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      api-1: { condition: service_started }
+      api-2: { condition: service_started }
+      dashboard: { condition: service_started }
+      widget: { condition: service_started }
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+    restart: unless-stopped
+
+  # Staff dashboard: React, built in the image and served by Nginx (reached through the lb).
+  dashboard:
+    build: ./dashboard
+    image: livechat-dashboard:local
+    restart: unless-stopped
+
+  # Widget host: serves widget.js to customers' websites (reached through the lb at /widget.js).
+  widget:
+    image: nginx:1.30.9-alpine
+    volumes:
+      - ./widget/widget.js:/usr/share/nginx/html/widget.js:ro
+      - ./widget/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # A pretend customer website on its own origin, with the widget snippet in its <head>.
+  demo:
+    image: nginx:1.30.9-alpine
+    ports:
+      - "${DEMO_PORT:-8001}:80"
+    environment:
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:${APP_PORT:-8000}}
+      DEMO_WIDGET_KEY: ${DEMO_WIDGET_KEY:-demo-site-widget-key}
+    volumes:
+      - ./deploy/demo:/demo:ro
+      - ./deploy/demo/40-render-pages.sh:/docker-entrypoint.d/40-render-pages.sh:ro
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+    restart: unless-stopped
+
+  tests:
+    <<: *app
+    profiles: ["test"]
+    command: ["pytest", "-q", "-p", "no:cacheprovider"]
+    environment:
+      TEST_DATABASE_URL: postgresql+asyncpg://chat:${POSTGRES_PASSWORD:-chat}@postgres:5432/chat_test
+      TEST_REDIS_URL: redis://redis:6379/15
+      JWT_SECRET: test-only-secret-not-used-anywhere-else-0123456789
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: "no"
+
+  k6:
+    image: grafana/k6:latest
+    profiles: ["load"]
+    volumes:
+      - ./loadtest:/scripts
+    environment:
+      BASE_URL: http://lb
+      ORIGIN: ${DEMO_ORIGIN:-http://localhost:${DEMO_PORT:-8001}}
+      WIDGET_KEY: ${DEMO_WIDGET_KEY:-demo-site-widget-key}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
+    command: ["run", "--summary-export", "/scripts/results/summary.json", "/scripts/k6.js"]
+    depends_on:
+      lb: { condition: service_started }
+    restart: "no"
+
+volumes:
+  pgdata:
+  redisdata:
+  secrets:

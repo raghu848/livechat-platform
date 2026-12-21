@@ -1,0 +1,4 @@
+1000 chats in 9.1s (110/s) across 10 agents
+per agent: {'fair0': 100, 'fair1': 100, 'fair2': 100, 'fair3': 100, 'fair4': 100, 'fair5': 100, 'fair6': 100, 'fair7': 100, 'fair8': 100, 'fair9': 100}
+'Assigned' events per chat: {1: 1000}
+PASS min 100 max 100

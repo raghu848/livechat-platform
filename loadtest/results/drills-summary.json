@@ -1,0 +1,310 @@
+{
+    "metrics": {
+        "vus_max": {
+            "value": 350,
+            "min": 350,
+            "max": 350
+        },
+        "http_req_duration{kind:api}": {
+            "avg": 31.3979575527047,
+            "min": 1.990735,
+            "med": 9.014704,
+            "max": 2073.052879,
+            "p(90)": 16.4206203,
+            "p(95)": 79.60530065000013,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "messages_duplicated": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "ws_msgs_received": {
+            "count": 40430,
+            "rate": 134.98427872704778
+        },
+        "data_received": {
+            "count": 28597617,
+            "rate": 95479.31496555428
+        },
+        "messages_lost": {
+            "rate": 0,
+            "count": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "visitor_reconnects": {
+            "count": 158,
+            "rate": 0.5275170922303623
+        },
+        "http_req_blocked": {
+            "avg": 0.013730747646298638,
+            "min": 0.001154,
+            "med": 0.006821,
+            "max": 1.055246,
+            "p(90)": 0.009834800000000003,
+            "p(95)": 0.011995750000000001
+        },
+        "checks": {
+            "passes": 600,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration": {
+            "avg": 31.3979575527047,
+            "min": 1.990735,
+            "med": 9.014704,
+            "max": 2073.052879,
+            "p(90)": 16.4206203,
+            "p(95)": 79.60530065000013
+        },
+        "http_req_sending": {
+            "p(90)": 0.036328200000000005,
+            "p(95)": 0.041571300000000005,
+            "avg": 0.026602093225032385,
+            "min": 0.003725,
+            "med": 0.025370499999999997,
+            "max": 1.534469
+        },
+        "vus": {
+            "value": 300,
+            "min": 0,
+            "max": 350
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 9.014704,
+            "max": 2073.052879,
+            "p(90)": 16.4206203,
+            "p(95)": 79.60530065000013,
+            "avg": 31.3979575527047,
+            "min": 1.990735
+        },
+        "ws_sessions": {
+            "rate": 1.696067612993823,
+            "count": 508
+        },
+        "messages_sent": {
+            "rate": 30.098522699093138,
+            "count": 9015
+        },
+        "http_req_failed": {
+            "fails": 10834,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.005": false
+            },
+            "value": 0
+        },
+        "http_req_receiving": {
+            "p(95)": 0.10433440000000001,
+            "avg": 0.07147655205833472,
+            "min": 0.018005,
+            "med": 0.0686555,
+            "max": 1.388584,
+            "p(90)": 0.09427600000000001
+        },
+        "http_req_connecting": {
+            "avg": 0.00476930718109655,
+            "min": 0,
+            "med": 0,
+            "max": 0.545806,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "iterations": {
+            "count": 50,
+            "rate": 0.16693578868049438
+        },
+        "http_reqs": {
+            "rate": 36.171646691289524,
+            "count": 10834
+        },
+        "data_sent": {
+            "count": 5010100,
+            "rate": 16727.2998973629
+        },
+        "delivery_visitor_to_agent_ms": {
+            "avg": 15.813650195623822,
+            "min": 3,
+            "med": 9,
+            "max": 2073,
+            "p(90)": 13,
+            "p(95)": 16,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_waiting": {
+            "max": 2072.951391,
+            "p(90)": 16.3070416,
+            "p(95)": 79.46306145000011,
+            "avg": 31.299878907421085,
+            "min": 1.927903,
+            "med": 8.914786
+        },
+        "ws_session_duration": {
+            "avg": 104755.85635010229,
+            "min": 26649.441005,
+            "med": 123575.6911315,
+            "max": 180000.254694,
+            "p(90)": 164144.2550387,
+            "p(95)": 167812.97937214997
+        },
+        "ws_msgs_sent": {
+            "count": 508,
+            "rate": 1.696067612993823
+        },
+        "chats_started": {
+            "rate": 1.0016147320829663,
+            "count": 300
+        },
+        "ws_connecting": {
+            "p(95)": 35813.7902166,
+            "avg": 3178.821827399606,
+            "min": 0.838527,
+            "med": 1.444866,
+            "max": 36137.568156,
+            "p(90)": 14.559158900000002
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "iteration_duration": {
+            "avg": 113337.29796451997,
+            "min": 46665.598931,
+            "med": 113338.7004275,
+            "max": 180000.324913,
+            "p(90)": 180000.0138078,
+            "p(95)": 180000.1350785
+        }
+    },
+    "setup_data": {
+        "agents": [
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]"
+        ],
+        "endAt": 1797833356036,
+        "inboxes": [
+            {
+                "id": 15,
+                "key": "u-QEfHBOdvxcduw2qke1mduODdrhTg8s"
+            },
+            {
+                "id": 16,
+                "key": "s10b4x3FcbW_i1GAsD9XOqOzpbMTLFWe"
+            },
+            {
+                "id": 17,
+                "key": "63y5AMl2vyTbYtUHT_7D1wdp5GvUiv2I"
+            },
+            {
+                "key": "lbObB_uvz2QUzGb596UVZdTzvuV1ZXR3",
+                "id": 18
+            },
+            {
+                "key": "LPgk4nGQWrj0YncbFn29Qh-jr-Wwm5GS",
+                "id": 19
+            },
+            {
+                "id": 20,
+                "key": "z3QZ9jWnTcoacDDcnpOa-dyhLuIXw6nn"
+            },
+            {
+                "id": 21,
+                "key": "bDbF-UwrgdnXGzQLKfP2yNfHyfwnq_J0"
+            },
+            {
+                "id": 22,
+                "key": "LMbHmIF2lYmgUTkkL2ywOs_a_8p6JCfm"
+            },
+            {
+                "id": 23,
+                "key": "X64ZckbHb79HZhOw-9d5xpqyeQpuQhAG"
+            },
+            {
+                "id": 24,
+                "key": "btjmPiUPEiqwy_75rOTgspEUfSD8cUEG"
+            }
+        ]
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "chat started": {
+                "name": "chat started",
+                "path": "::chat started",
+                "id": "1dc32eba83e3bf5ecf5b21e69b6c0eeb",
+                "passes": 300,
+                "fails": 0
+            },
+            "history in order with no gaps": {
+                "name": "history in order with no gaps",
+                "path": "::history in order with no gaps",
+                "id": "9b7ca0514b8ada0a0b7e33cb4cc7cecc",
+                "passes": 300,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

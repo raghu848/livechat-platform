@@ -1,0 +1,3 @@
+# These files run or are read inside Linux containers, so keep LF even when cloned on Windows.
+* text=auto eol=lf
+*.pdf binary

@@ -1,0 +1,29 @@
+06:07:12 kill api-1
+ Container chatbot-api-1-1  Killing
+ Container chatbot-api-1-1  Killed
+06:07:42 start api-1
+ Container chatbot-postgres-1  Waiting
+ Container chatbot-postgres-1  Healthy
+ Container chatbot-migrate-1  Starting
+ Container chatbot-migrate-1  Started
+ Container chatbot-redis-1  Waiting
+ Container chatbot-migrate-1  Waiting
+ Container chatbot-redis-1  Healthy
+ Container chatbot-migrate-1  Exited
+ Container chatbot-api-1-1  Starting
+ Container chatbot-api-1-1  Started
+06:08:17 restart redis
+ Container chatbot-redis-1  Restarting
+ Container chatbot-redis-1  Started
+06:08:38 redis back; waiting for k6
+    delivery_visitor_to_agent_ms
+    http_req_failed
+    messages_duplicated
+    messages_lost
+    ✓ history in order with no gaps
+    delivery_visitor_to_agent_ms...: avg=15.81ms min=3ms      med=9ms    max=2.07s  p(90)=13ms    p(95)=16ms  
+    messages_duplicated............: 0      0/s
+    messages_lost..................: 0      0/s
+    messages_sent..................: 9015   30.098523/s
+    visitor_reconnects.............: 158    0.527517/s
+    http_req_failed................: 0.00%  0 out of 10834

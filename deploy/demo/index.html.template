@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Shop</title>
+<!-- The snippet copied from the dashboard, pasted into <head> as a customer would. -->
+<script src="${PUBLIC_API_URL}/widget.js" data-widget-key="${DEMO_WIDGET_KEY}" data-api-url="${PUBLIC_API_URL}" async></script>
+<link rel="stylesheet" href="/demo.css">
+</head>
+<body>
+  <header>Demo Shop</header>
+  <main>
+    <h1>Everyday things, well made.</h1>
+    <p>A pretend customer website on its own origin. The chat button in the corner comes from the snippet in its head.</p>
+    <p><a href="/try.html">Try another inbox's widget key</a></p>
+    <div class="grid">
+      <div class="box"><div class="picture"></div>Canvas tote</div>
+      <div class="box"><div class="picture"></div>Ceramic mug</div>
+      <div class="box"><div class="picture"></div>Desk lamp</div>
+    </div>
+  </main>
+</body>
+</html>

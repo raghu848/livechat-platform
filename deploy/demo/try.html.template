@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Shop: any inbox</title>
+<link rel="stylesheet" href="/demo.css">
+<!-- Loads the widget for the inbox key in ?key=. That inbox must list this site's origin. -->
+<script src="/try.js" data-api-url="${PUBLIC_API_URL}"></script>
+</head>
+<body>
+  <header>Demo Shop</header>
+  <main>
+    <h1>Widget for another inbox</h1>
+    <p>Open this page as <code>/try.html?key=WIDGET_KEY</code>. The dashboard's "Open demo page" button does this.
+       Add this page's origin to the inbox's allowed origins first, or the server will refuse the widget.</p>
+  </main>
+</body>
+</html>

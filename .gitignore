@@ -1,0 +1,32 @@
+# Secrets and local settings (only the example is committed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / dashboard build
+node_modules/
+dashboard/dist/
+npm-debug.log*
+
+# Local data and logs
+*.db
+*.log
+
+# Editors, operating systems and tools
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.superpowers/
+.claude/settings.local.json

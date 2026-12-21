@@ -1,0 +1,313 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "chat started": {
+                "fails": 0,
+                "name": "chat started",
+                "path": "::chat started",
+                "id": "1dc32eba83e3bf5ecf5b21e69b6c0eeb",
+                "passes": 1000
+            },
+            "message saved": {
+                "name": "message saved",
+                "path": "::message saved",
+                "id": "6130d1a1b930f0ebc87aba71ed3ca728",
+                "passes": 124637,
+                "fails": 0
+            },
+            "history in order with no gaps": {
+                "passes": 1000,
+                "fails": 0,
+                "name": "history in order with no gaps",
+                "path": "::history in order with no gaps",
+                "id": "9b7ca0514b8ada0a0b7e33cb4cc7cecc"
+            }
+        }
+    },
+    "metrics": {
+        "iterations": {
+            "count": 50,
+            "rate": 0.06378052876001822
+        },
+        "http_req_duration": {
+            "avg": 15.990264731249848,
+            "min": 4.139944,
+            "med": 11.565180000000002,
+            "max": 1286.583209,
+            "p(90)": 21.6055485,
+            "p(95)": 27.841772849999984
+        },
+        "http_reqs": {
+            "count": 126798,
+            "rate": 161.7448697142558
+        },
+        "iteration_duration": {
+            "p(95)": 665000.2137509,
+            "avg": 664999.2509795,
+            "min": 664997.318413,
+            "med": 664999.528403,
+            "max": 665000.361213,
+            "p(90)": 665000.1180768
+        },
+        "vus_max": {
+            "value": 1050,
+            "min": 1050,
+            "max": 1050
+        },
+        "http_req_waiting": {
+            "avg": 15.883824098897541,
+            "min": 4.051354,
+            "med": 11.4564325,
+            "max": 1286.406848,
+            "p(90)": 21.4951376,
+            "p(95)": 27.719729949999973
+        },
+        "messages_sent": {
+            "count": 124637,
+            "rate": 158.98827526124782
+        },
+        "checks": {
+            "passes": 126637,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_receiving": {
+            "med": 0.073351,
+            "max": 10.524585,
+            "p(90)": 0.098074,
+            "p(95)": 0.11016074999999996,
+            "avg": 0.07720709064811757,
+            "min": 0.01717
+        },
+        "messages_duplicated": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "data_received": {
+            "count": 474303664,
+            "rate": 605026.7696546804
+        },
+        "ws_sessions": {
+            "count": 1050,
+            "rate": 1.3393911039603825
+        },
+        "ws_connecting": {
+            "avg": 3.2309585580952325,
+            "min": 0.883915,
+            "med": 1.4766955,
+            "max": 96.338709,
+            "p(90)": 2.3161360000000006,
+            "p(95)": 4.237840899999986
+        },
+        "http_req_sending": {
+            "med": 0.027341,
+            "max": 5.644631,
+            "p(90)": 0.037687,
+            "p(95)": 0.042748,
+            "avg": 0.029233541704128174,
+            "min": 0.00492
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0
+        },
+        "delivery_visitor_to_agent_ms": {
+            "avg": 14.920279516014874,
+            "min": 5,
+            "med": 12,
+            "max": 376,
+            "p(90)": 23,
+            "p(95)": 30,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_blocked": {
+            "avg": 0.009764074023249726,
+            "min": 0.001255,
+            "med": 0.007378,
+            "max": 6.508406,
+            "p(90)": 0.01006,
+            "p(95)": 0.011408
+        },
+        "data_sent": {
+            "count": 60141220,
+            "rate": 76716.77623745166
+        },
+        "messages_lost": {
+            "count": 0,
+            "rate": 0,
+            "thresholds": {
+                "count==0": false
+            }
+        },
+        "ws_msgs_received": {
+            "rate": 967.8848312601789,
+            "count": 758762
+        },
+        "chats_started": {
+            "count": 1000,
+            "rate": 1.2756105752003644
+        },
+        "http_req_duration{kind:api}": {
+            "avg": 15.990264731249848,
+            "min": 4.139944,
+            "med": 11.565180000000002,
+            "max": 1286.583209,
+            "p(90)": 21.6055485,
+            "p(95)": 27.841772849999984,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "ws_session_duration": {
+            "p(90)": 649523.2781669999,
+            "p(95)": 652711.56346985,
+            "avg": 628890.775369602,
+            "min": 600803.82757,
+            "med": 628393.7823815,
+            "max": 665000.290472
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(90)": 21.6055485,
+            "p(95)": 27.841772849999984,
+            "avg": 15.990264731249848,
+            "min": 4.139944,
+            "med": 11.565180000000002,
+            "max": 1286.583209
+        },
+        "vus": {
+            "value": 1000,
+            "min": 0,
+            "max": 1050
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 126798,
+            "thresholds": {
+                "rate<0.005": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.0014210613258884193,
+            "min": 0,
+            "med": 0,
+            "max": 6.398873,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "ws_msgs_sent": {
+            "count": 1050,
+            "rate": 1.3393911039603825
+        }
+    },
+    "setup_data": {
+        "endAt": 1797833003452,
+        "inboxes": [
+            {
+                "id": 3,
+                "key": "sA8cu9VVyrtVnlTeWUHcJgdzhuAaWd1o"
+            },
+            {
+                "id": 4,
+                "key": "zlzelqCWHceVa2xQuiA38l3CExvOLhAC"
+            },
+            {
+                "id": 5,
+                "key": "WQUXupyBzWS6nqBvpYq7yQt_Igv9mG8-"
+            },
+            {
+                "id": 6,
+                "key": "EmUV29UOnYx3MzPKBgF9bIzU78micQvS"
+            },
+            {
+                "id": 7,
+                "key": "9LIQzK5InOdFmsZQzJdIwHWoAxFS4F2k"
+            },
+            {
+                "id": 8,
+                "key": "yIqfN2iMnM-e1cDha60LDT0rKfsa3d2Q"
+            },
+            {
+                "id": 9,
+                "key": "iqhAeAombJ6ahN7_I7TtRLjq_WuESsn0"
+            },
+            {
+                "id": 10,
+                "key": "MNxYrUzjy1Eva-mbiwtviKhEdcQ5Kylp"
+            },
+            {
+                "id": 11,
+                "key": "dDo3XPdpc8Bd8d89KXUbCYr8vlEbYDuu"
+            },
+            {
+                "id": 12,
+                "key": "gkGqeyF85dhPMH1kob-OQSa3i4MKM3wF"
+            }
+        ],
+        "agents": [
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]",
+            "[redacted]"
+        ]
+    }
+}
